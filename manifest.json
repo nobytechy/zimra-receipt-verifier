@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "ZIMRA Receipt Verifier",
+  "short_name": "ZIMRA Verify",
+  "version": "1.0.0",
+  "description": "Right-click any ZIMRA receipt number on the web and instantly verify it's genuine. Built by Noby Tebulo (zimrafdms.netlify.app).",
+  "author": "Noby Tebulo <nobytechy@gmail.com>",
+  "homepage_url": "https://zimrafdms.netlify.app",
+
+  "icons": {
+    "16":  "icons/icon-16.png",
+    "48":  "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "action": {
+    "default_title": "Verify a ZIMRA receipt",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16":  "icons/icon-16.png",
+      "48":  "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "https://zjnxowlpiuujofmxsyfq.supabase.co/*"
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["panel/panel.html", "panel/panel.css", "panel/panel.js", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zimra-receipt-verifier@nobytechy.dev",
+      "strict_min_version": "121.0"
+    }
+  }
+}

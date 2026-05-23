@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ZIMRA Receipt Verifier</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9C1C2A"/>
+                <stop offset="100%" stop-color="#D89A00"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#g)"/>
+            <path d="M18 18 H46 V25 L26 39 H46 V46 H18 V39 L38 25 H18 Z" fill="white"/>
+          </svg>
+          <div>
+            <h1>ZIMRA Verify</h1>
+            <p>Check if a fiscal receipt is genuine.</p>
+          </div>
+        </div>
+      </header>
+
+      <form id="verify-form" autocomplete="off">
+        <label for="inv-input">Invoice number</label>
+        <div class="row">
+          <input id="inv-input" type="text" placeholder="INV-1234567-1" required spellcheck="false" />
+          <button type="submit" id="verify-btn">Verify</button>
+        </div>
+        <p id="hint" class="hint">Or right-click a number on any page → <em>Verify ZIMRA receipt</em>.</p>
+      </form>
+
+      <section id="result" class="result hidden" aria-live="polite"></section>
+
+      <section id="recent" class="recent hidden">
+        <div class="recent-head">
+          <h2>Recent</h2>
+          <button id="clear-recent" type="button">Clear</button>
+        </div>
+        <ul id="recent-list"></ul>
+      </section>
+
+      <footer>
+        <span>Built by</span>
+        <a href="https://nobie.netlify.app" target="_blank" rel="noopener noreferrer">
+          <strong>Noby Tebulo</strong>
+        </a>
+        <span class="dot">·</span>
+        <a href="https://zimrafdms.netlify.app" target="_blank" rel="noopener noreferrer">zimrafdms.netlify.app</a>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

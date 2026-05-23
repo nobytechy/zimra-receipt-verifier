@@ -1,0 +1,45 @@
+/**
+ * Injected by content.js to style the inline "✓ Verify" badges.
+ * Scoped via the .zimra-verify-badge class so we never style host-page elements.
+ */
+
+.zimra-inline-ref {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.zimra-verify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #9C1C2A 0%, #D89A00 100%);
+  border-radius: 9999px;
+  text-decoration: none !important;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.zimra-verify-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(156, 28, 42, 0.30);
+}
+
+.zimra-verify-badge::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #fef08a;
+  margin-right: 2px;
+  box-shadow: 0 0 6px rgba(254, 240, 138, 0.7);
+}
